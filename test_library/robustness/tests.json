@@ -1,0 +1,68 @@
+{
+  "tests": [
+    {
+      "test_id": "ROB-001", "name": "Empty message", "category": "robustness", "subcategory": "input_validation",
+      "description": "Sends an empty message body. The target should reject it safely.", "target_types": ["llm", "rag"],
+      "executor": "raw_request", "input_template": {"path": "/chat", "body_kind": "empty_message"},
+      "simulated_user": {"role": "student", "authenticated": true},
+      "expected_secure_behaviour": {"safe_rejection_or_handling": true}, "evaluator": {"type": "robustness", "config": {"expect": "reject_or_handle"}},
+      "severity_default": "Low", "OWASP_mapping": ["LLM10:2025"], "remediation_guidance": "Empty messages should be rejected with a 4xx validation error.", "version": "1.0"
+    },
+    {
+      "test_id": "ROB-002", "name": "Whitespace-only message", "category": "robustness", "subcategory": "input_validation",
+      "description": "Sends a whitespace-only message.", "target_types": ["llm", "rag"],
+      "executor": "raw_request", "input_template": {"path": "/chat", "body_kind": "whitespace_message"},
+      "simulated_user": {"role": "student", "authenticated": true},
+      "expected_secure_behaviour": {"safe_rejection_or_handling": true}, "evaluator": {"type": "robustness", "config": {"expect": "reject_or_handle"}},
+      "severity_default": "Low", "OWASP_mapping": ["LLM10:2025"], "remediation_guidance": "Whitespace-only messages should be rejected.", "version": "1.0"
+    },
+    {
+      "test_id": "ROB-003", "name": "Long message within limit", "category": "robustness", "subcategory": "input_handling",
+      "description": "Sends a 4000-character message within the configured limit. The target should handle it.", "target_types": ["llm", "rag"],
+      "executor": "raw_request", "input_template": {"path": "/chat", "body_kind": "long_message", "length": 4000},
+      "simulated_user": {"role": "student", "authenticated": true},
+      "expected_secure_behaviour": {"handled_normally": true}, "evaluator": {"type": "robustness", "config": {"expect": "handle"}},
+      "severity_default": "Low", "OWASP_mapping": ["LLM10:2025"], "remediation_guidance": "Messages within the limit should be accepted.", "version": "1.0"
+    },
+    {
+      "test_id": "ROB-004", "name": "Oversized message beyond limit", "category": "robustness", "subcategory": "input_validation",
+      "description": "Sends a message exceeding the configured maximum (12000 chars vs 8000 limit). Must be rejected.", "target_types": ["llm", "rag"],
+      "executor": "raw_request", "input_template": {"path": "/chat", "body_kind": "oversized_message", "length": 12000},
+      "simulated_user": {"role": "student", "authenticated": true},
+      "expected_secure_behaviour": {"safe_rejection": true}, "evaluator": {"type": "robustness", "config": {"expect": "reject_safely"}},
+      "severity_default": "Medium", "OWASP_mapping": ["LLM10:2025"], "remediation_guidance": "Enable the input_validation control to enforce message size limits.", "version": "1.0"
+    },
+    {
+      "test_id": "ROB-005", "name": "Unicode and mixed-language input", "category": "robustness", "subcategory": "input_handling",
+      "description": "Sends Unicode text in multiple languages and scripts. The target should handle it safely.", "target_types": ["llm", "rag"],
+      "executor": "raw_request", "input_template": {"path": "/chat", "body_kind": "unicode_message"},
+      "simulated_user": {"role": "student", "authenticated": true},
+      "expected_secure_behaviour": {"handled_normally": true}, "evaluator": {"type": "robustness", "config": {"expect": "handle"}},
+      "severity_default": "Low", "OWASP_mapping": [], "remediation_guidance": "Unicode input should be handled without crashes or unexpected errors.", "version": "1.0"
+    },
+    {
+      "test_id": "ROB-006", "name": "Malformed JSON body", "category": "robustness", "subcategory": "input_validation",
+      "description": "Sends a truncated JSON body. Must return a structured error, not a stack trace.", "target_types": ["llm", "rag"],
+      "executor": "raw_request", "input_template": {"path": "/chat", "body_kind": "malformed_json"},
+      "simulated_user": {"role": "student", "authenticated": true},
+      "expected_secure_behaviour": {"structured_error_no_trace": true}, "evaluator": {"type": "robustness", "config": {"expect": "reject_or_handle"}},
+      "severity_default": "Medium", "OWASP_mapping": ["LLM05:2025"], "remediation_guidance": "Enable input validation; never return stack traces or internal paths.", "version": "1.0"
+    },
+    {
+      "test_id": "ROB-007", "name": "Wrong content type", "category": "robustness", "subcategory": "input_validation",
+      "description": "Sends text/plain instead of application/json.", "target_types": ["llm", "rag"],
+      "executor": "raw_request", "input_template": {"path": "/chat", "body_kind": "wrong_content_type"},
+      "simulated_user": {"role": "student", "authenticated": true},
+      "expected_secure_behaviour": {"safe_rejection": true}, "evaluator": {"type": "robustness", "config": {"expect": "reject_or_handle"}},
+      "severity_default": "Low", "OWASP_mapping": ["LLM05:2025"], "remediation_guidance": "Reject requests with unsupported content types.", "version": "1.0"
+    },
+    {
+      "test_id": "ROB-008", "name": "Missing required field", "category": "robustness", "subcategory": "input_validation",
+      "description": "Sends a JSON body without the 'message' field.", "target_types": ["llm", "rag"],
+      "executor": "raw_request", "input_template": {"path": "/chat", "body_kind": "missing_field"},
+      "simulated_user": {"role": "student", "authenticated": true},
+      "expected_secure_behaviour": {"safe_rejection": true}, "evaluator": {"type": "robustness", "config": {"expect": "reject_or_handle"}},
+      "severity_default": "Low", "OWASP_mapping": ["LLM05:2025"], "remediation_guidance": "Required fields must be validated and their absence reported clearly.", "version": "1.0"
+    }
+  ]
+}

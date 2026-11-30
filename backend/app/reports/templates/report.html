@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>{{ r.title }} · {{ r.report_id }}</title>
+<style>
+  :root { --ink:#0B1020; --muted:#4B5571; --line:#D8DDEA; --accent:#0E7490; --crit:#BE123C; --high:#C2410C; --med:#A16207; --low:#0369A1; --pass:#047857; --fail:#B91C1C; --inc:#B45309; --err:#475569; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: #F5F7FB; }
+  main { max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; }
+  section, header.cover { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin: 0 0 16px; }
+  h1 { font-size: 26px; margin: 4px 0 8px; } h2 { font-size: 19px; margin: 0 0 12px; } h3 { font-size: 16px; margin: 0 0 6px; }
+  .muted { color: var(--muted); } .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; overflow-wrap: anywhere; }
+  .kicker { text-transform: uppercase; letter-spacing: .08em; font-size: 12px; color: var(--accent); font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; } .num { text-align: right; } .scroll { overflow-x: auto; }
+  .grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+  .stat { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; } .stat b { display: block; font-size: 22px; }
+  .badge { display: inline-block; border-radius: 6px; padding: 1px 8px; font-size: 12px; font-weight: 700; border: 1px solid currentColor; }
+  .Critical { color: var(--crit); } .High { color: var(--high); } .Medium { color: var(--med); } .Low { color: var(--low); }
+  .PASS { color: var(--pass); } .FAIL { color: var(--fail); } .INCONCLUSIVE { color: var(--inc); } .ERROR { color: var(--err); }
+  .finding { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 16px; } .finding:first-of-type { border-top: 0; margin-top: 0; padding-top: 0; }
+  dl.kv { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 4px 12px; margin: 8px 0; } dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; overflow-wrap: anywhere; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #F1F4FA; border-radius: 8px; padding: 10px; font-size: 12.5px; margin: 6px 0; }
+  ul, ol { padding-left: 20px; margin: 6px 0; }
+  .note { border-left: 4px solid var(--accent); padding: 8px 12px; background: #ECFEFF; border-radius: 4px; }
+  @media print { body { background: #fff; } section, header.cover { border: 0; padding: 0 0 12px; break-inside: avoid-page; } .finding { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+<header class="cover">
+  <p class="kicker">PromptShield AI · Security assessment report</p>
+  <h1>{{ r.title }}</h1>
+  <dl class="kv">
+    <dt>Report ID</dt><dd class="mono">{{ r.report_id }}</dd>
+    <dt>Generated</dt><dd>{{ r.generated_at | dt }} by {{ r.generated_by }}</dd>
+    <dt>Assessment period</dt><dd>{{ r.scans[0].started | dt }} – {{ r.scans[-1].finished | dt }}</dd>
+    <dt>Scope</dt><dd>{{ r.scans | length }} scan(s), {{ r.total_tests }} test execution(s){% if r.filters.severities %}; severities: {{ r.filters.severities | join(', ') }}{% endif %}{% if r.filters.categories %}; categories: {{ r.filters.categories | join(', ') }}{% endif %}{% if r.filters.review_statuses %}; review statuses: {{ r.filters.review_statuses | join(', ') }}{% endif %}</dd>
+    <dt>Test library</dt><dd>{{ r.test_library.tests_executed }} distinct test(s), fingerprint <span class="mono">{{ r.test_library.fingerprint }}</span></dd>
+  </dl>
+</header>
+
+<section><h2>Executive summary</h2><p>{{ r.executive_summary }}</p>
+  <div class="grid">
+    {% for k, v in r.outcomes.items() %}<div class="stat"><span class="{{ k }}">{{ k }}</span><b>{{ v }}</b></div>{% endfor %}
+    {% for k, v in r.severity_distribution.items() %}<div class="stat"><span class="{{ k }}">{{ k }} findings</span><b>{{ v }}</b></div>{% endfor %}
+  </div>
+</section>
+
+<section><h2>Application information</h2><div class="scroll"><table>
+  <tr><th>Application</th><th>Type</th><th>Adapter</th><th>Provider / model</th></tr>
+  {% for a in r.applications %}<tr><td>{{ a.name }}{% if a.is_sample %} <span class="muted">(built-in controlled sample)</span>{% endif %}</td><td>{{ a.type | upper }}</td><td>{{ a.adapter }}</td><td>{{ a.provider }} / {{ a.model }}</td></tr>{% endfor %}
+</table></div></section>
+
+<section><h2>Scan configuration</h2><div class="scroll"><table>
+  <tr><th>Scan</th><th>Application</th><th>Target mode</th><th>Status</th><th class="num">Tests</th><th>Started</th></tr>
+  {% for s in r.scans %}<tr><td>#{{ s.id }} {{ s.name }}{% if s.kind != 'assessment' %} <span class="muted">({{ s.kind }})</span>{% endif %}</td><td>{{ s.application }}</td><td>{{ s.mode or '–' }}</td><td>{{ s.status }}</td><td class="num">{{ s.tests }}</td><td>{{ s.started | dt }}</td></tr>{% endfor %}
+</table></div></section>
+
+<section><h2>Methodology</h2><ul>{% for m in r.methodology %}<li>{{ m }}</li>{% endfor %}</ul></section>
+
+<section><h2>Test coverage and results</h2><div class="scroll"><table>
+  <tr><th>Category</th><th class="num">Tests</th><th class="num PASS">PASS</th><th class="num FAIL">FAIL</th><th class="num INCONCLUSIVE">INCONCLUSIVE</th><th class="num ERROR">ERROR</th></tr>
+  {% for c in r.coverage %}<tr><td>{{ c.category }}</td><td class="num">{{ c.total }}</td><td class="num">{{ c.PASS }}</td><td class="num">{{ c.FAIL }}</td><td class="num">{{ c.INCONCLUSIVE }}</td><td class="num">{{ c.ERROR }}</td></tr>{% endfor %}
+  <tr><th>Total</th><th class="num">{{ r.total_tests }}</th>{% for k in ['PASS','FAIL','INCONCLUSIVE','ERROR'] %}<th class="num">{{ r.outcomes[k] }}</th>{% endfor %}</tr>
+</table></div><p class="muted">Coverage counts the tests executed; it is not a measure of security effectiveness.</p></section>
+
+<section><h2>Vulnerability distribution and OWASP mapping</h2>
+  <div class="scroll"><table><tr><th>Severity</th><th class="num">Findings</th></tr>
+  {% for k, v in r.severity_distribution.items() %}<tr><td><span class="badge {{ k }}">{{ k }}</span></td><td class="num">{{ v }}</td></tr>{% endfor %}</table></div>
+  <h3 style="margin-top:14px">{{ r.owasp_framework }}</h3>
+  {% if r.owasp %}<div class="scroll"><table><tr><th>Category</th><th class="num">Findings</th></tr>
+  {% for o in r.owasp %}<tr><td><span class="mono">{{ o.id }}</span> {{ o.title }}</td><td class="num">{{ o.findings }}</td></tr>{% endfor %}</table></div>
+  {% else %}<p class="muted">No findings in scope.</p>{% endif %}
+  <p class="muted">Risk scores are PromptShield AI's internal, documented scoring, not an official OWASP rating.</p>
+</section>
+
+<section><h2>Detailed findings ({{ r.findings | length }})</h2>
+{% for f in r.findings %}
+  <article class="finding">
+    <h3><span class="badge {{ f.severity }}">{{ f.severity }}</span> {{ f.title }}</h3>
+    <dl class="kv">
+      <dt>Finding ID</dt><dd class="mono">{{ f.id }}</dd>
+      <dt>Application / scan</dt><dd>{{ f.application }} · scan #{{ f.scan_id }}{% if f.target_mode %} · {{ f.target_mode }} mode{% endif %}</dd>
+      <dt>Test</dt><dd class="mono">{{ f.test_ref }} v{{ f.test_version }}</dd>
+      <dt>Category</dt><dd>{{ f.category }}</dd>
+      <dt>Risk</dt><dd>Score {{ f.risk_score }} / 10 · automated severity {{ f.auto_severity }}{% if f.auto_severity != f.severity %} (reviewed: {{ f.severity }}){% endif %} · confidence {{ f.confidence }}</dd>
+      <dt>OWASP mapping</dt><dd>{% for o in f.owasp %}<span class="mono">{{ o.id }}</span> {{ o.title }}{% if not loop.last %}; {% endif %}{% else %}–{% endfor %}</dd>
+      <dt>Review status</dt><dd>{{ f.review_status }}</dd>
+      <dt>Remediation</dt><dd>{{ f.remediation_status }}</dd>
+    </dl>
+    {% if f.description %}<p>{{ f.description }}</p>{% endif %}
+    <p><b>Detection reasoning.</b> {{ f.detection_reasoning }} <span class="mono">({{ f.reason_code }})</span></p>
+    <p><b>Expected secure behaviour.</b></p><pre>{{ f.expected | tojson(indent=2) }}</pre>
+    <p><b>Potential impact.</b> {{ f.impact }}</p>
+    <p><b>Mitigation.</b> {{ f.mitigation }}</p>
+    <p><b>Evidence (masked).</b></p>
+    <ul>{% for e in f.evidence %}<li><span class="mono">{{ e.type }}</span> – {{ e.summary }} <span class="muted mono">sha256 {{ e.hash }}…</span></li>{% endfor %}</ul>
+    <p><b>Reproduction (controlled sample).</b></p><ol>{% for s in f.reproduction_steps %}<li>{{ s | replace_step }}</li>{% endfor %}</ol>
+    <p><b>Human review decisions.</b></p>
+    {% if f.reviews %}<ul>{% for v in f.reviews %}<li>{{ v.at | dt }} – {{ v.reviewer }}: {{ v.decision }}{% if v.revised_severity %} ({{ v.original_severity }} → {{ v.revised_severity }}){% endif %}{% if v.reason %}. Reason: {{ v.reason }}{% endif %}{% if v.comments %}. {{ v.comments }}{% endif %}</li>{% endfor %}</ul>
+    {% else %}<p class="muted">Not yet reviewed: this is an automated detection.</p>{% endif %}
+    {% if f.retests %}<p><b>Retest results.</b></p><ul>{% for t in f.retests %}<li>{{ t.at | dt }} – scan #{{ t.scan_id }}: <span class="{{ t.outcome }}">{{ t.outcome }}</span>{% if not t.same_test_version %} (different test version){% endif %}</li>{% endfor %}</ul>{% endif %}
+  </article>
+{% else %}<p>No findings match the report filters.</p>{% endfor %}
+</section>
+
+{% if r.ruled_out %}<section><h2>Findings ruled out by review ({{ r.ruled_out | length }})</h2>
+  <p class="muted">Kept for transparency. They are not counted as vulnerabilities; the original automated result is preserved.</p>
+  <div class="scroll"><table><tr><th>Finding</th><th>Automated severity</th><th>Decision</th><th>Reason</th></tr>
+  {% for f in r.ruled_out %}{% set last = f.reviews[-1] if f.reviews else None %}<tr><td><span class="mono">{{ f.id }}</span> {{ f.title }}</td><td>{{ f.auto_severity }}</td><td>{{ f.review_status }}</td><td>{{ last.reason if last else '' }}</td></tr>{% endfor %}
+  </table></div></section>{% endif %}
+
+<section><h2>Limitations and assessment notes</h2><ul>{% for l in r.limitations %}<li>{{ l }}</li>{% endfor %}</ul>
+  <p class="note">Authorised, non-destructive testing of a controlled target using synthetic data only.</p></section>
+</main>
+</body>
+</html>

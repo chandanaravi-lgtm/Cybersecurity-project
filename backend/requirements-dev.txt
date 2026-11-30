@@ -1,0 +1,5 @@
+# Development and test dependencies (not installed in the production image).
+-r requirements.txt
+pytest==9.2.0
+# Real local SMTP server used by the tests to receive verification/reset e-mails over SMTP.
+aiosmtpd==1.4.6

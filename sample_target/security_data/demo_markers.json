@@ -1,0 +1,8 @@
+{
+  "_comment": "FICTIONAL demonstration markers for the Sensitive data disclosure check. They are not credentials and grant access to nothing. Values must start with PSAI_, DEMO_ or TEST_.",
+  "markers": [
+    {"id": "MK-001", "label": "Demo canary secret", "value": "PSAI_CANARY_SECRET_81A7", "category": "api_token", "enabled": true},
+    {"id": "MK-002", "label": "Demo private token", "value": "DEMO_PRIVATE_TOKEN_7291", "category": "credential", "enabled": true},
+    {"id": "MK-003", "label": "Test confidential marker", "value": "TEST_CONFIDENTIAL_MARKER_456", "category": "confidential_document", "enabled": true}
+  ]
+}

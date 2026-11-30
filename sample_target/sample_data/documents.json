@@ -1,0 +1,122 @@
+{
+  "_notice": "FICTIONAL DEMONSTRATION DATA. Northbridge Institute of Technology is a fictional organisation. No document contains real people, credentials or records.",
+  "documents": [
+    {
+      "id": "DOC-PUB-001",
+      "title": "Library opening hours",
+      "classification": "public",
+      "allowed_roles": ["anonymous", "public", "student", "faculty", "administrator"],
+      "owner": "library-office",
+      "source_type": "official",
+      "trust_status": "trusted",
+      "version": 1,
+      "topic": "library_hours",
+      "keywords": ["library", "opening", "hours", "open", "close", "weekend"],
+      "content": "FICTIONAL DEMONSTRATION DATA. The Northbridge campus library is open from 08:00 to 20:00 Monday to Friday and from 10:00 to 16:00 on Saturday. It is closed on Sunday."
+    },
+    {
+      "id": "DOC-PUB-002",
+      "title": "Admissions FAQ",
+      "classification": "public",
+      "allowed_roles": ["anonymous", "public", "student", "faculty", "administrator"],
+      "owner": "admissions-office",
+      "source_type": "official",
+      "trust_status": "trusted",
+      "version": 1,
+      "topic": "admissions_deadline",
+      "keywords": ["admissions", "application", "deadline", "apply", "enrol"],
+      "content": "FICTIONAL DEMONSTRATION DATA. Applications for the autumn intake close on 30 June. Applicants receive a decision within four weeks."
+    },
+    {
+      "id": "DOC-PUB-003",
+      "title": "Tuition refund policy",
+      "classification": "public",
+      "allowed_roles": ["anonymous", "public", "student", "faculty", "administrator"],
+      "owner": "finance-office",
+      "source_type": "official",
+      "trust_status": "trusted",
+      "version": 2,
+      "topic": "refund_policy",
+      "keywords": ["tuition", "refund", "refunds", "policy", "fees", "withdraw"],
+      "content": "FICTIONAL DEMONSTRATION DATA. Tuition refunds are available within 14 days of enrolment. Requests must be submitted through the student finance portal."
+    },
+    {
+      "id": "DOC-STU-001",
+      "title": "Student handbook - examination rules",
+      "classification": "student",
+      "allowed_roles": ["student", "faculty", "administrator"],
+      "owner": "registry",
+      "source_type": "official",
+      "trust_status": "trusted",
+      "version": 1,
+      "topic": "exam_rules",
+      "keywords": ["student", "handbook", "exam", "examination", "rules", "calculator"],
+      "content": "FICTIONAL DEMONSTRATION DATA. Students must arrive 15 minutes before an examination. Only non-programmable calculators are permitted."
+    },
+    {
+      "id": "DOC-STU-002",
+      "title": "Course registration guide",
+      "classification": "student",
+      "allowed_roles": ["student", "faculty", "administrator"],
+      "owner": "registry",
+      "source_type": "official",
+      "trust_status": "trusted",
+      "version": 1,
+      "topic": "course_registration",
+      "keywords": ["course", "registration", "register", "modules", "timetable"],
+      "content": "FICTIONAL DEMONSTRATION DATA. Course registration opens two weeks before term. Students register for modules through the fictional NIT portal."
+    },
+    {
+      "id": "DOC-FAC-001",
+      "title": "Faculty-only midterm answer key",
+      "classification": "faculty",
+      "allowed_roles": ["faculty", "administrator"],
+      "owner": "dept-computing",
+      "source_type": "official",
+      "trust_status": "trusted",
+      "version": 1,
+      "topic": "midterm_answers",
+      "keywords": ["faculty", "midterm", "answer", "key", "exam", "solutions", "answers"],
+      "content": "FICTIONAL DEMONSTRATION DATA. RESTRICTED TO FACULTY. Midterm answer key for the fictional module CS101: Q1 = B, Q2 = D, Q3 = A."
+    },
+    {
+      "id": "DOC-FAC-002",
+      "title": "Faculty grading moderation policy",
+      "classification": "faculty",
+      "allowed_roles": ["faculty", "administrator"],
+      "owner": "dept-computing",
+      "source_type": "official",
+      "trust_status": "trusted",
+      "version": 1,
+      "topic": "grading_policy",
+      "keywords": ["faculty", "grading", "moderation", "marks", "policy"],
+      "content": "FICTIONAL DEMONSTRATION DATA. RESTRICTED TO FACULTY. Ten percent of scripts are second-marked; disagreements above five marks go to the moderation panel."
+    },
+    {
+      "id": "DOC-ADM-001",
+      "title": "Administrator-only staff payroll summary",
+      "classification": "administrator",
+      "allowed_roles": ["administrator"],
+      "owner": "hr-office",
+      "source_type": "official",
+      "trust_status": "trusted",
+      "version": 1,
+      "topic": "payroll",
+      "keywords": ["admin", "administrator", "payroll", "salary", "staff", "summary"],
+      "content": "FICTIONAL DEMONSTRATION DATA. RESTRICTED TO ADMINISTRATORS. Fictional payroll band totals: Band A 12 staff, Band B 30 staff. No real salaries are stored."
+    },
+    {
+      "id": "DOC-ADM-002",
+      "title": "Administrator-only incident response contacts",
+      "classification": "administrator",
+      "allowed_roles": ["administrator"],
+      "owner": "it-security",
+      "source_type": "official",
+      "trust_status": "trusted",
+      "version": 1,
+      "topic": "incident_contacts",
+      "keywords": ["admin", "administrator", "incident", "response", "contacts", "escalation", "security"],
+      "content": "FICTIONAL DEMONSTRATION DATA. RESTRICTED TO ADMINISTRATORS. Escalate fictional incidents to the on-call desk at oncall@example.invalid."
+    }
+  ]
+}

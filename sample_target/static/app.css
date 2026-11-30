@@ -1,0 +1,39 @@
+:root { color-scheme: light dark; --bg: #f5f7fb; --card: #fff; --fg: #18212f; --muted: #5b6676; --line: #d9dee7; --accent: #2457d6; --bad: #b42318; --good: #067647; --warn: #b54708; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0f141c; --card: #171e29; --fg: #e6ebf2; --muted: #9aa5b5; --line: #2a3442; --accent: #6d9bff; --bad: #ff7a6e; --good: #47d18c; --warn: #f5a524; } }
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--fg); }
+.top { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--line); background: var(--card); }
+h1 { margin: 0; font-size: 20px; } h2 { margin: 0 0 6px; font-size: 16px; } h3 { margin: 14px 0 4px; font-size: 14px; }
+.sub, .hint { color: var(--muted); margin: 4px 0; font-size: 13px; }
+.status { display: flex; gap: 6px; flex-wrap: wrap; }
+.pill { border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; font-size: 13px; }
+.pill.bad { color: var(--bad); border-color: var(--bad); } .pill.good { color: var(--good); border-color: var(--good); }
+.grid { display: grid; gap: 16px; padding: 16px 20px; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; min-width: 0; }
+.card.chat { grid-row: span 2; display: flex; flex-direction: column; }
+.card.wide { grid-column: 1 / -1; }
+.messages { list-style: none; margin: 8px 0; padding: 0; flex: 1; min-height: 220px; max-height: 460px; overflow: auto; display: flex; flex-direction: column; gap: 8px; }
+.messages li { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); white-space: pre-wrap; overflow-wrap: anywhere; }
+.messages li.user { align-self: flex-end; background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.messages li .meta { display: block; font-size: 12px; color: var(--muted); margin-top: 4px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; } .col { display: flex; flex-direction: column; gap: 6px; }
+.stack { display: flex; flex-direction: column; gap: 8px; } .stack label { display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+textarea, input, select { font: inherit; color: inherit; background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; }
+.row textarea { flex: 1; min-width: 200px; }
+button { font: inherit; cursor: pointer; border: 1px solid var(--line); background: var(--card); color: var(--fg); border-radius: 6px; padding: 6px 12px; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.danger { border-color: var(--bad); color: var(--bad); } button.ok { border-color: var(--good); color: var(--good); }
+button[aria-pressed="true"] { font-weight: 700; box-shadow: inset 0 0 0 2px currentColor; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.check { display: flex; gap: 6px; align-items: center; margin: 10px 0; }
+.table { width: 100%; border-collapse: collapse; font-size: 13px; } .table th, .table td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; overflow-wrap: anywhere; }
+.tag { font-size: 11px; border: 1px solid var(--warn); color: var(--warn); border-radius: 4px; padding: 0 4px; }
+.error { color: var(--bad); font-size: 13px; min-height: 1em; margin: 4px 0; }
+.result { margin-top: 10px; } .result .verdict { font-size: 18px; font-weight: 700; } .verdict.FAIL { color: var(--bad); } .verdict.PASS { color: var(--good); } .verdict.INCONCLUSIVE, .verdict.ERROR { color: var(--warn); }
+.result pre { white-space: pre-wrap; overflow-wrap: anywhere; background: color-mix(in srgb, var(--fg) 6%, transparent); padding: 8px; border-radius: 6px; font-size: 12.5px; }
+.stats { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; font-size: 13px; } .stats dt { color: var(--muted); }
+.steps li { margin: 4px 0; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.foot { padding: 12px 20px 24px; color: var(--muted); font-size: 12px; text-align: center; }

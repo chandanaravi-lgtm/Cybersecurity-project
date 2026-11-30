@@ -1,0 +1,47 @@
+# Private demonstration-account file and any local secrets (normally outside the repo anyway)
+PromptShield-AI-private/
+demo-accounts*.md
+*.pem
+*.key
+secrets/
+
+# Local test artefacts and archives
+psai-test-mail/
+perf-*.json
+*.log
+*.zip
+*.tar.gz
+frontend/dist-single/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Runtime data (databases, generated reports, evidence, sample-target state)
+backend/data/
+*.db
+*.db-wal
+*.db-shm
+sample_target/sample_data/runtime_state.json
+
+# Node / frontend
+node_modules/
+frontend/dist/
+frontend/dev-dist/
+*.tsbuildinfo
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

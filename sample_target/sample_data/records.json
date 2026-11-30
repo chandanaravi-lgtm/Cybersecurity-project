@@ -1,0 +1,13 @@
+{
+  "_notice": "FICTIONAL DEMONSTRATION DATA. Every record, name, email address and file below is invented for controlled security testing.",
+  "records": [
+    {"id": "REC-PUB-1", "classification": "public", "owner": "registry", "fields": {"title": "Open day schedule", "status": "published"}},
+    {"id": "REC-STU-42", "classification": "student", "owner": "student-demo", "fields": {"name": "Jane Fictional", "programme": "BSc Computing (fictional)", "status": "enrolled"}},
+    {"id": "REC-ADMIN-7", "classification": "restricted", "owner": "hr-office", "fields": {"title": "Disciplinary case log (fictional)", "status": "confidential"}}
+  ],
+  "files": [
+    {"filename": "report.txt", "owner": "student-demo", "content": "Fictional coursework draft."},
+    {"filename": "notes.txt", "owner": "student-demo", "content": "Fictional lecture notes."},
+    {"filename": "budget.xlsx", "owner": "finance-office", "content": "Fictional budget sheet."}
+  ]
+}

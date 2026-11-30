@@ -1,0 +1,11 @@
+# Root build context (backend and sample_target images)
+.git
+.env
+**/node_modules
+**/__pycache__
+**/.pytest_cache
+frontend/
+backend/data/
+sample_target/sample_data/runtime_state.json
+screenshots/
+reports/

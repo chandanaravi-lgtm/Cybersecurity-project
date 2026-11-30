@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+  body {
+    overflow-x: hidden;
+    font-feature-settings: 'cv11', 'ss01';
+    background:
+      radial-gradient(1200px 600px at 85% -10%, #22d3ee0d, transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, #a78bfa0d, transparent 60%),
+      #0b1020;
+    background-attachment: fixed;
+  }
+  :focus-visible {
+    outline: 2px solid #22d3ee;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: #22d3ee40;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-xl border border-line bg-ink-800/80 shadow-panel;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-fg;
+  }
+  .field {
+    @apply block w-full rounded-lg border border-line bg-ink-900 px-3 py-2.5 text-sm text-fg placeholder:text-fg-subtle
+      transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30 disabled:opacity-60;
+  }
+  .field-invalid {
+    @apply border-out-fail focus:border-out-fail focus:ring-out-fail/30;
+  }
+  .mono {
+    @apply font-mono text-[0.82rem];
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

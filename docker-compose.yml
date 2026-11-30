@@ -1,0 +1,53 @@
+# Local, production-like stack: Caddy (HTTPS) -> FastAPI backend -> controlled sample target.
+# Usage: cp .env.example .env && docker compose up --build   then open https://localhost
+name: promptshield-ai
+
+services:
+  sample_target:
+    build: { context: ., dockerfile: sample_target/Dockerfile }
+    environment:
+      SAMPLE_TARGET_HARNESS_TOKEN: ${SAMPLE_TARGET_HARNESS_TOKEN:?set SAMPLE_TARGET_HARNESS_TOKEN in .env}
+    volumes: [target_state:/srv/state]
+    networks: [internal]
+    # Published on the loopback interface only, so the judge can open the sample application's own
+    # page (http://localhost:8100) on this machine. It is never reachable from other hosts.
+    ports: ["127.0.0.1:8100:8100"]
+    restart: unless-stopped
+
+  backend:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    env_file: [.env]
+    environment:
+      SAMPLE_TARGET_URL: http://sample_target:8100
+      SAMPLE_TARGET_PUBLIC_URL: ${SAMPLE_TARGET_PUBLIC_URL:-http://localhost:8100}
+      SAMPLE_TARGET_HARNESS_TOKEN: ${SAMPLE_TARGET_HARNESS_TOKEN}
+      COOKIE_SECURE: "true"
+      PUBLIC_BASE_URL: https://${SITE_ADDRESS:-localhost}
+      CORS_ORIGINS: https://${SITE_ADDRESS:-localhost}
+      # Private demo-account file: its own volume, separate from application data, so data
+      # backups do not copy credentials. Download it in the app as the OWNER_EMAIL account.
+      PRIVATE_DIR: /srv/private
+    volumes: [backend_data:/srv/data, owner_private:/srv/private]
+    depends_on: [sample_target]
+    networks: [internal]
+    restart: unless-stopped
+
+  web:
+    build: { context: ./frontend }
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-localhost}
+    ports: ["80:80", "443:443"]
+    volumes: [caddy_data:/data, caddy_config:/config]
+    depends_on: [backend]
+    networks: [internal]
+    restart: unless-stopped
+
+networks:
+  internal: {}
+
+volumes:
+  backend_data: {}
+  owner_private: {}
+  target_state: {}
+  caddy_data: {}
+  caddy_config: {}
